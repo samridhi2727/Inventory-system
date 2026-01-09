@@ -1,0 +1,29 @@
+{% extends 'panelbase.html' %}
+{% block content %}
+{% load static %}
+{% include "note.html" %}
+<div class="pagetitle">
+    <h1>Write Expense</h1>
+    <nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href={% url "home" %}>Home</a></li>
+        <li class="breadcrumb-item active">Add Expense</li>
+    </ol>
+    </nav>
+</div>  
+<div class="container py-5">
+    <div class="row justify-content-center">
+    <div class="col-11">
+<form method="POST">
+    {% csrf_token %}
+    {{ form.media }}
+    {{ form.as_p }}
+    <button class='btn lbg'>
+    {% if request.path == "/core/addexpense/" %}
+    Save {% else %} Update {% endif %} Expense </button>
+    </form>
+    </div>
+</div>
+</div>
+
+{% endblock %}

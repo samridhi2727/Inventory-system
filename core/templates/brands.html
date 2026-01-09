@@ -1,0 +1,40 @@
+{% extends 'panelbase.html' %}
+{% block content %}
+{% load static %}
+{% include "note.html" %}
+<div class="pagetitle">
+    <h1>Brands</h1>
+    <nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href={% url "home" %}>Home</a></li>
+        <li class="breadcrumb-item active">Brands</li>
+    </ol>
+    </nav>
+</div>  
+<div class="container py-2">
+    <div class="row justify-content-center">
+    <div class="col-11">
+    <div class='text-end mb-2'>
+        <a href={% url 'addbrand' %} class='btn lbg text-dark'> Add new Brand </a>
+    </div>
+    <table class="table table-striped table-bordered table-hover" id="myTable">
+        <thead>
+            <tr><th> Image </th><th> Brand</th><th> Date </th><th> Action </th></tr>
+        </thead>
+        {% for brand in object_list %}
+        <tr><td><img src="/media/{{brand.logo}}" width="80px"> </td>
+        <td>{{brand.brand}}</td>
+        <td>{{brand.postdate}}</td>
+        <td>
+        <a href={% url 'updatebrand' brand.id %}> <i class='bi bi-pencil-square text-success'> </i> </a> 
+        <a href={% url 'deletebrand' brand.id %}>
+        <i class='bi bi-trash text-danger'></i></a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+</div>
+</div>
+
+{% endblock %}

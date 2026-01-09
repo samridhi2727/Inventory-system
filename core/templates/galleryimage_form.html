@@ -1,0 +1,31 @@
+{% extends 'panelbase.html' %}
+{% block content %}
+{% load static %}
+{% include "note.html" %}
+
+<div class="pagetitle">
+    <h1>Image</h1>
+    <nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href={% url "home" %}>Home</a></li>
+        <li class="breadcrumb-item active">Add Image</li>
+    </ol>
+    </nav>
+</div>  
+<div class="container py-5">
+    <div class="row justify-content-center">
+    <div class="col-11">
+        <h2> Add Gallery Image</h2>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.media }}
+    {{ form.as_p }}
+    <button class='btn lbg'>
+    {% if request.path == "/core/addgalleryimage/" %}
+    Save {% else %} Update {% endif %} Galleryimage </button>
+    </form>
+    </div>
+</div>
+</div>
+
+{% endblock %}

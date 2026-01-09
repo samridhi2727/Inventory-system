@@ -1,0 +1,44 @@
+{% extends 'panelbase.html' %}
+{% block content %}
+{% load static %}
+{% include "note.html" %}
+<div class="pagetitle">
+    <h1>Sales</h1>
+    <nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href={% url "home" %}>Home</a></li>
+        <li class="breadcrumb-item active">Sales</li>
+    </ol>
+    </nav>
+</div>  
+<div class="container py-2">
+    <div class="row justify-content-center">
+    <div class="col-11">
+    <div class='text-end mb-2'>
+        <a href={% url 'create_sale' %} class='btn lbg text-dark'> Add new Sale </a>
+    </div>
+    <table class="table table-striped table-bordered table-hover" id="myTable">
+        <thead>
+            <tr><th> Invoice No</th><th> GSTIN</th><th> Customer </th><th> Amount </th><th> Mode </th><th> Date </th><th> Receipt </th><th>List </th></tr>
+        </thead>
+        {% for sale in object_list %}
+        {% if  sale.status != 'Pending' %}
+        <td>{{sale.invoice_no}}</td>
+        <td>ABCD0001123</td>
+        <td>{{sale.customer}}</td>
+        <td>{{sale.amount}}</td>
+        <td>{{sale.mode}}</td>
+        <td>{{sale.postdate}}</td>
+        <td><a href={% url 'invoice' sale.id  %}><i class="bi bi-receipt-cutoff"></i></a></td>
+        <td><a href={% url 'saleitems' sale.id  %}><i class="bi bi-list"></i></a></td>
+
+        {% endif %}
+
+    </tr>
+    {% endfor %}
+</table>
+</div>
+</div>
+</div>
+
+{% endblock %}

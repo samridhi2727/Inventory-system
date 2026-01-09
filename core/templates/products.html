@@ -1,0 +1,42 @@
+{% extends 'panelbase.html' %}
+{% block content %}
+{% load static %}
+{% include "note.html" %}
+<div class="pagetitle">
+    <h1>Products</h1>
+    <nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href={% url "home" %}>Home</a></li>
+        <li class="breadcrumb-item active">Products</li>
+    </ol>
+    </nav>
+</div>  
+<div class="container py-2">
+    <div class="row justify-content-center">
+    <div class="col-11">
+    <div class='text-end mb-2'>
+        <a href={% url 'addproduct' %} class='btn lbg text-dark'> Add new Product </a>
+    </div>
+    <table class="table table-striped table-bordered table-hover" id="myTable">
+        <thead>
+            <tr><th> Image </th><th> Product</th><th> Opening Stock </th><th> Current Stock </th><th> Action </th></tr>
+        </thead>
+        {% for product in object_list %}
+        <tr><td><img src="/media/{{product.image}}" width="70px" height="70px"> </td>
+        <td>{{product.title}} <br> 
+            Category : {{product.subcategory}} |  Brand : {{product.brand}}</td>
+        <td>{{product.opening_stock}}</td>
+        <td>{{product.current_stock}}</td>
+        <td>
+        <a href={% url 'updateproduct' product.id %}> <i class='bi bi-pencil-square text-success'> </i> </a> 
+        <a href={% url 'deleteproduct' product.id %}>
+        <i class='bi bi-trash text-danger'></i></a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+</div>
+</div>
+
+{% endblock %}

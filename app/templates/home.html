@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+
+<div id="carouselExample" class="carousel slide">
+    <div class="carousel-inner">
+        <div class="carousel-item  active">
+        <img src="/media/product/stationary.jpg" class="d-block w-100" alt="..." height="555px">
+        </div>
+        <div class="carousel-item">
+            <img src="/media/product/diaryuni.jpg" class="d-block w-100" alt="..." height="555px">
+        </div>
+        <div class="carousel-item">
+            <img src="/media/product/unicorn.jpg" class="d-block w-100" alt="..." height="555px">  
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-6 py-5" data-aos="fade-up"
+        data-aos-duration="2000">
+            <h5 class="display-6 fw-bold">OUR STORY</h5><sup class="text-warning fw-bold">_______________</sup> <span>A place for your multi-requirements</span>
+            <p class="fs-5 lh-lg text-dark">
+                At Sachdeva Gallery, more than just toys, we create sparks of imagination and laughter. We're a team passionate about play, fueled by the belief that every child deserves a world brimming with exploration and learning.</p> </div>
+                <div class="col-6 py-5" data-aos="fade-left" data-aos-duration="2000"><img src="../static/about1.jpg" alt="error" width="80%">
+                </div>
+            </div>
+        </div>
+    </div>
+        <div class="row">
+            <div class="col-12 py-2">
+            <img src="../static/discount3.gif" alt="error" width="100%" height="90%">
+            </div>
+            </div>
+<div class='container py-0'>
+    <div class="row">
+            {% for article in articles %}
+                <div class="col-md-4 mb-3" data-aos="flip-left">
+                    <div class="card">
+                        <img src="/media/{{article.articleimage}}" class="card-img-top" height="250px">
+                        <div class="card-body">
+                            <h5 class="card-title" style='min-height:80px'>{{article.title}}</h5>
+                            <p class="card-text">Added Date : {{article.postdate}}</p>
+                            <a href={% url "article" article.pk %} class="btn btnbg btn-light text-dark ">Read Full article</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>   
+        </div>
+<div class='py-5'>
+        <div class="row">
+            {% for image in images %}
+                <div class="col-md-2 p-0" data-aos="zoom-in-right">
+                <img src="/media/{{image.image}}" class="card-img-top rounded-0" height="230px">
+                    </div>
+                
+                {% endfor %}</div>
+        </div>
+        {% endblock %}

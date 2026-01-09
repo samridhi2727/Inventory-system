@@ -1,0 +1,62 @@
+    {% extends 'panelbase.html' %}
+    {% block content %}
+    {% load static %}
+
+    <div class="container-lg bg-white">
+        <div class="mt-5 d-print-none text-end">
+            <a onclick="window.print()"> <i class='bi bi-printer-fill'></i> Print </a></div>
+        
+        <div class="row justify-content-center border-top">
+        <div class="col-4 pb-3">
+        <img src={% static 'sg4.png' %} width="100%">
+        </div>
+        <div class="col-5 pt-2 text-end">
+            <h4 style="font-family:Platypi; font-weight:bold;font-size:40px" class="fg"> Sale Invoice </h4>
+            <p style="font-family:Platypi; font-weight:bold;font-size:larger" class="fg"> GSTIN: ABCD0001123 </p>
+        </div>
+        </div>
+        <div class="row justify-content-center mt-3 border-top">
+            <div class="col-4 py-3">
+            <h6 class='mt-2'>Bill To:- </h6>
+            <span class='text-capitalize'style="font-family:Platypi; font-weight:bold;font-size:20px">{{invoice.customer}}<br> </span>Phone : {{invoice.phone}}
+            <hr>
+            Mode : {{invoice.mode}}
+            </div>
+            <div class="col-5 py-3 text-end">
+            <table class='table table-borderless'>
+            <tr> <td >Bill Date:-</td> <td >{{invoice.postdate}}</td></tr>
+            <tr> <td >Bill No:-</td> <td >{{invoice.invoice_no}}</td></tr>
+            </table>
+            </div>
+            </div>
+            <div class="row justify-content-center mt-3">
+                <div class="col-11">
+                    <table class='table table-striped table-hover'>
+                    <tr><th class='w-50' >Product</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>
+                        {% for s in sale_items %}
+                        <tr>    <td >{{s.product}}</td> <td>{{s.qty}}</td>  <td>{{s.rate}}</td><td>{{s.amount}}</td> </tr>
+                        {% endfor %}
+                        <tr>
+                        <td colspan="3">Taxable Amount</td>
+                        <td>{{total.total}}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">CGST</td>
+                            <td> 6%</td>
+                            <td>{{invoice.CGST}}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">SGST</td>
+                                <td> 6%</td>
+                                <td>{{invoice.SGST}}</td>
+                                </tr>
+                                <tr>
+                                    <th colspan="3">Net Amount  </th>
+                                    <th>{{net}}</th>
+                                    </tr>
+                    </table>
+                </div>
+                </div>
+                </div>
+                
+    {% endblock %}

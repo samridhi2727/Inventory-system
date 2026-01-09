@@ -1,0 +1,45 @@
+{% extends 'panelbase.html' %}
+{% block content %}
+{% load static %}
+{% include "note.html" %}
+<div class="pagetitle">
+    <h1>Inventory</h1>
+    <nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href={% url "home" %}>Home</a></li>
+        <li class="breadcrumb-item active">Inventory</li>
+    </ol>
+    </nav>
+</div>  
+<div class="container py-2">
+    <div class="row justify-content-center">
+    <div class="col-8">
+        <form method="post" >
+            {% csrf_token %}
+            <label class="req">Product</label><br>
+        <select class="form-control" name="p" id="p" onchange="this.form.submit()">
+            <option value="" disabled selected>Select Product</option>
+        {% for p in products  %}
+        <option value="{{p.id}}"> {{p.title}}</option>   
+        {% endfor %}
+        </select>
+    </form>
+        {% if not product ==  "" %}
+            <table class='table mt-5' >
+                <tr> <th>Product</th><td> {{product.title}} </td></tr>
+                <tr> <th>Opening Stock</th><td> {{product.opening_stock}} </td></tr>
+                <tr> <th>Total Purchase</th><td> {{ptotal.total}} </td></tr>
+                <tr> <th>Total Sale</th><td> {{stotal.total}} </td></tr>
+                <tr> <th>Current Stock</th><td> {{product.current_stock}} </td></tr>
+
+            <table >
+                
+            {% endif %}   
+
+
+            </table>
+    </div>
+</div>
+</div>
+
+{% endblock %}

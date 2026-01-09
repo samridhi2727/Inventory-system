@@ -1,0 +1,7 @@
+{% if messages %}
+    {% for messages in messages %}
+        <div class="text-center alert alert-{{messages.tags}}">
+            {{messages | safe}}
+        </div>
+    {% endfor %}
+{% endif %}

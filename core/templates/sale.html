@@ -1,0 +1,100 @@
+{% extends 'panelbase.html' %}
+{% block content %}
+{% load static %}
+<script>
+    function getmax(){
+        var d=(document.querySelector('#p').value).split(',');
+        document.querySelector('#q').max = d[1];
+    }
+</script>
+<div class="pagetitle">
+    <h1>Add Items</h1>
+    <nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href={% url "home" %}>Home</a></li>
+        <li class="breadcrumb-item active">Add Items</li>
+    </ol>
+    </nav>
+</div>  
+<div class="container py-3">
+    <form method="post" >
+    <div class="row justify-content-center">
+    {% csrf_token %}
+    <div class="col-md-4">
+        <label class="req">Product</label><br>
+        <select class="form-control" name="p" id="p" onclick="getmax()">
+            <option value="" disabled selected>Select Product</option>
+        {% for p in products  %}
+        <option value="{{p.id}},{{p.current_stock}}"> {{p.title}}</option>   
+        {% endfor %}
+        </select>
+        </div>
+        <div class="col-md-2">
+            <label class="req">Qty</label>
+            <input type="number" class="form-control" name="q" id="q" value='1' min="1" onchange="a.value=q.value*r.value"\>
+            </div>
+            <div class="col-md-2">
+            <label class="req">Rate</label>
+            <input type="number" class="form-control" name="r" id="r" value='0' min="0" max="5000" onchange="a.value=q.value*r.value" >
+            </div>
+            <div class="col-md-2">
+                <label class="req">Amount</label>
+                <input type="number" class="form-control" name="a" id="a" readonly >
+                </div>
+                <div class="col-md-1 align-self-end">
+                <button class='btn fg1' type="submit" name="addnew">+ </button>
+                </div>
+
+</div>
+</form>
+<form method="post">
+    {% csrf_token %}
+{% if total.total > 0 %}
+<div class="row justify-content-center mt-3 border-top ms-4">
+<div class="col-12 py-3">
+    <div class='input-group'>
+        <label class="input-group-text btnbg">Taxable Amount </label>
+        <label class="input-group-text btnbg">{{total.total}}</label>
+        <label class="input-group-text btnbg">CGST 6% </label>
+        <label class="input-group-text btnbg">{{cgst}}</label>
+        <label class="input-group-text btnbg">SGST 6% </label>
+        <label class="input-group-text btnbg">{{sgst}}</label>
+        <label class="input-group-text btnbg">Net Amount </label>
+        <label class="input-group-text btnbg">{{net}}</label>
+    </div>
+    <div class='input-group '>
+        <label class="input-group-text btnbg">Payment Mode </label>
+
+        <span class='input-group-text btnbg'>
+        <input type="radio" class="form-check-input" name="m"   value="CASH"> </span>
+        <label class='input-group-text btnbg'>Cash</label>
+        <span class='input-group-text btnbg'>
+        <input type="radio" class="form-check-input" name="m"   value="CARD"> </span>
+        <label class='input-group-text btnbg'>Card</label>
+        <span class='input-group-text btnbg'>
+        <input type="radio" class="form-check-input" name="m"   value="UPI"> </span>
+        <label class='input-group-text btnbg'>UPI</label>
+        <button class='btn fg1' type="submit" name="save"> Save  </button>
+    
+</div>
+</div>
+</div>
+{% endif %}
+</form>
+{% comment %} sale items {% endcomment %}
+<div class="row justify-content-center mt-3 border-top">
+    <div class="col-11">
+        <table class='table table-striped table-hover'>
+        <thead><tr><th class='w-50'>Product</th><th>Qty</th><th>Rate</th><th>Amount</th><th>Del</th></tr></thead>
+            {% for s in saleitems %}
+            <tr>
+            <td >{{s.product}}</td> 
+            <td>{{s.qty}}</td>  <td>{{s.rate}}</td><td>{{s.amount}}</td>
+            <td><a href={% url 'delete_sale_item' s.id  sid%}><i class="bi bi-x-circle-fill text-danger"></i></a></td>
+    </tr>
+            {% endfor %}
+        </table>
+    </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+<style>
+    .banner{background-image: url(../static/banner.jpg);}
+</style>
+<div class="banner py-5 text-center text-white">
+    <p class="display-5 mt-5 text-white">Blog</p>
+    <p class="fs-6 mb-5 text-white">Home <i class='bi bi-arrow-right-circle-fill text-white'></i> Blog </p>
+</div>
+
+<div class='container py-5'>
+    <div class="row">
+    {% for article in articles %}
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <img src="/media/{{article.articleimage}}" class="card-img-top" height="350px">
+                <div class="card-body">
+                    <h5 class="card-title" style='min-height:60px'>{{article.title}}</h5>
+                    <p class="card-text">Added Date : {{article.postdate}}</p>
+                    <a href={% url "article" article.pk %} class="btn btnbg btn-light text-dark ">Read Full article</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>   
+</div>
+
+{% endblock %}

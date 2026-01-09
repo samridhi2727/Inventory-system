@@ -1,0 +1,40 @@
+{% extends 'panelbase.html' %}
+{% block content %}
+{% load static %}
+{% include "note.html" %}
+<div class="pagetitle">
+    <h1>Gallery</h1>
+    <nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href={% url "home" %}>Home</a></li>
+        <li class="breadcrumb-item active">Gallery</li>
+    </ol>
+    </nav>
+</div>  
+<div class="container py-2">
+    <div class="row justify-content-center">
+    <div class="col-11">
+    <div class='text-end mb-2'>
+        <a href={% url 'addgalleryimage' %} class='btn lbg text-dark'> Add new Galleryimage </a>
+    </div>
+    <table class="table table-striped table-bordered table-hover" id="myTable">
+        <thead>
+            <tr><th> Image </th><th> Name </th><th> Date </th><th> Action </th></tr>
+        </thead>
+        {% for galleryimage in object_list %}
+        <tr><td><img src="/media/{{galleryimage.image}}" width="80px"> </td>
+        <td>{{galleryimage.name}}</td>
+        <td>{{galleryimage.postdate}}</td>
+        <td>
+        <a href={% url 'updategalleryimage' galleryimage.id %}> <i class='bi bi-pencil-square text-success'> </i> </a> 
+        <a href={% url 'deletegalleryimage' galleryimage.id %}>
+        <i class='bi bi-trash text-danger'></i></a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+</div>
+</div>
+
+{% endblock %}

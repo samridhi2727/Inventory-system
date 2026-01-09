@@ -1,0 +1,30 @@
+{% extends 'panelbase.html' %}
+{% block content %}
+{% load static %}
+{% include "note.html" %}
+<div class="pagetitle">
+    <h1>Write FAQ</h1>
+    <nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href={% url "home" %}>Home</a></li>
+        <li class="breadcrumb-item active">Add FAQ</li>
+    </ol>
+    </nav>
+</div>  
+<div class="container py-5">
+    <div class="row justify-content-center">
+    <div class="col-11">
+        <h2> Add Faq</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.media }}
+            {{ form.as_p }}
+            <button class='btn  btnbg text-primary'>
+            {% if request.path == "/core/addfaq/" %}
+            Save {% else %} Update {% endif %} Faq </button>
+            </form>
+</div>
+</div>
+</div>
+
+{% endblock %}

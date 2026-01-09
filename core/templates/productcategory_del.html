@@ -1,0 +1,36 @@
+{% extends 'panelbase.html' %}
+{% block content %}
+{% load static %}
+{% include "note.html" %}
+<div class="pagetitle">
+    <h1>Product Category Delete</h1>
+    <nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href={% url "home" %}>Home</a></li>
+        <li class="breadcrumb-item active">Delete Product Category</li>
+    </ol>
+    </nav>
+</div>  
+<div class="container py-5">
+    <div class="row justify-content-center">
+    <div class="col-11">
+<p class='display-6'> Delete Product Category </p>
+<p class='fs-5'>{{productcategory.catgeory}} </p>
+<p class='fs-6'>{{productcategory.postdate}} </p>
+<hr>
+<form method="POST">
+{% csrf_token %}
+<p class='fs-6'> Are you Sure That you want to delete this Product Category? </p>
+<button class='btn btn-danger'> Delete Product Category </button>
+<a href='/core/listarticle' class='btn btn-secondary'> Cancel and Back </a>
+</form>
+<p class="mt-4 small text-muted">
+    *This Product Category will be  deleted Immediately. This process cannot be undone.
+</p>
+</div>
+</div>
+</div>
+
+
+
+{% endblock %}

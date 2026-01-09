@@ -1,0 +1,36 @@
+{% extends 'panelbase.html' %}
+{% block content %}
+{% load static %}
+{% include "note.html" %}
+<div class="pagetitle">
+    <h1>Purchase Delete</h1>
+    <nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href={% url "home" %}>Home</a></li>
+        <li class="breadcrumb-item active">Delete Purchase</li>
+    </ol>
+    </nav>
+</div>  
+<div class="container py-5">
+    <div class="row justify-content-center">
+    <div class="col-11">
+<p class='display-6'> Delete Purchase </p>
+<p class='fs-5'>{{purchase.product}} </p>
+<p class='fs-6'>{{purchase.postdate}} </p>
+<hr>
+<form method="POST">
+{% csrf_token %}
+<p class='fs-6'> Are you Sure That you want to delete this Purchase? </p>
+<button class='btn btn-danger'> Delete Purchase </button>
+<a href='/core/listpurchase' class='btn btn-secondary'> Cancel and Back </a>
+</form>
+<p class="mt-4 small text-muted">
+    *This Purchase will be  deleted Immediately. This process cannot be undone.
+</p>
+</div>
+</div>
+</div>
+
+
+
+{% endblock %}

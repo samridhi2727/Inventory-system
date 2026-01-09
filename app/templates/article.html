@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+
+<div class='container py-5'>
+    <h1> {{article.title}}</h1>
+    <img src='/media/{{ article.articleimage }}' class='w-75' height='350px'>
+    <div>{{article.content | safe}}</div>
+    <p>Added by:Admin || Added On: {{article.postdate}}</p>
+</div>
+
+{% endblock %}

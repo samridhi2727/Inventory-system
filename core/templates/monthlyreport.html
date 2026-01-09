@@ -1,0 +1,117 @@
+{% extends 'panelbase.html' %}
+{% block content %}
+{% load static %}
+<div class="container">
+    <h4 class="text-center fg " style="font-family:Platypi; font-weight:bold;font-size:25px">MONTHLY REPORT</h4>
+    <form method="post">
+        {% csrf_token %}
+        <input type="month" name="mth" class='form-control' onchange='this.form.submit()'
+        min='2024-01' max="{{cm}}" value="{{cmonth}}">
+    </form>
+
+    <div class="row justify-content-center py-2">
+        <div class="col-3 bg-warning-subtle py-3">
+            <div class="row">
+                <div class="col-3">
+                    <i class='bi bi-list fs-2 text-center'></i>
+                </div>
+                <div class="col-9 text-end">
+                    <h5> Total Sales </h5>
+                    <p> {{stotal}}  </p>        
+                </div>
+        </div>
+        
+        </div>
+        <div class="col-3 bg-success-subtle py-3">
+            <div class="row">
+                <div class="col-3">
+                    <i class='bi bi-list fs-2 text-center'></i>
+                </div>
+                <div class="col-9 text-end">
+                    <h5> Total Purchase  </h5>
+                    <p> {{ptotal}}  </p>
+                </div>
+        </div>
+        </div>
+        <div class="col-3 bg-secondary-subtle py-3">
+            <div class="row">
+                <div class="col-3">
+                    <i class='bi bi-list fs-2 text-center'></i>
+                </div>
+                <div class="col-9 text-end">
+                    <h5> Total Expenses  </h5>
+                    <p> {{etotal}}  </p>
+                </div>
+        </div>
+        </div>
+        <div class="col-3 bg-primary-subtle py-3">
+            <div class="row">
+                <div class="col-3">
+                    <i class='bi bi-list fs-2 text-center'></i>
+                </div>
+                <div class="col-9 text-end">
+                    <h5> Net Profit </h5>
+                    <p> {{net}}  </p>
+                </div>
+        </div>
+        </div>
+        
+        </div>
+        
+    <div class="col-12 py-3">
+        <div>
+            <canvas id="myChart" style="position: relative; height:80vh; width:100vw"></canvas>
+            </div>
+            
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            <script>
+                const ctx = document.getElementById('myChart');
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                labels: ['Sales','Purchases','Expenses','Net Profit'],
+                datasets: [{
+                    axis: 'y',
+
+                    label: 'Monthly Report',
+                    data: [{{stotal| safe}},{{ptotal | safe}},{{etotal | safe}},{{net | safe}}],
+                    
+                    backgroundColor: [
+                'rgba(255, 99, 132, 0.2)',
+                'rgba(255, 159, 64, 0.2)',
+                'rgba(255, 205, 86, 0.2)',
+                'rgba(75, 192, 192, 0.2)',
+                'rgba(54, 162, 235, 0.2)',
+                'rgba(153, 102, 255, 0.2)',
+                'rgba(201, 203, 207, 0.2)'
+            ],
+            borderColor: [
+                'rgb(255, 99, 132)',
+                'rgb(255, 159, 64)',
+                'rgb(255, 205, 86)',
+                'rgb(75, 192, 192)',
+                'rgb(54, 162, 235)',
+                'rgb(153, 102, 255)',
+                'rgb(201, 203, 207)'
+            ],
+                    borderWidth: 1
+                }]
+                },
+                options: {
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                    beginAtZero: true
+                    }
+                }
+                }
+            });
+            </script>
+            
+    </div>
+    
+    </div>
+</div>
+    
+    {% endblock %}

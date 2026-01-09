@@ -1,0 +1,40 @@
+{% extends 'panelbase.html' %}
+{% block content %}
+{% load static %}
+{% include "note.html" %}
+<div class="pagetitle">
+    <h1>Article Categories</h1>
+    <nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href={% url "home" %}>Home</a></li>
+        <li class="breadcrumb-item active">Article Categories</li>
+    </ol>
+    </nav>
+</div>  
+<div class="container py-2">
+    <div class="row justify-content-center">
+    <div class="col-11">
+    <div class='text-end mb-2'>
+        <a href={% url 'addarticle' %} class='btn lbg text-dark'> Add new ArticleCatgeory </a>
+    </div>
+    <table class="table table-striped table-bordered table-hover" id="myTable">
+        <thead>
+            <tr><th> Icon </th><th> Article Category</th><th> Date </th><th> Action </th></tr>
+        </thead>
+        {% for articlecatgeory in object_list %}
+        <tr><td><img src="/media/{{articlecatgeory.icon}}" width="80px"> </td>
+        <td>{{articlecatgeory.category}}</td>
+        <td>{{articlecatgeory.postdate}}</td>
+        <td>
+        <a href={% url 'updatearticlecategory' articlecatgeory.id %}> <i class='bi bi-pencil-square text-success'> </i> </a> 
+        <a href={% url 'deletearticlecategory' articlecatgeory.id %}>
+        <i class='bi bi-trash text-danger'></i></a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+</div>
+</div>
+
+{% endblock %}

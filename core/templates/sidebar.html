@@ -1,0 +1,203 @@
+{% load static %}
+  <header id="header" class="header fixed-top d-flex align-items-center d-print-none" 
+  style='background-color: rgb(255, 236, 214)'>
+    <div class="d-flex align-items-center justify-content-between">
+      <a href={% url "home" %} class="d-flex align-items-center">
+        <span class="d-none d-lg-block text-danger ">        
+          <img src={% static 'sg4.png' %} alt="logo" width='200px'>
+        </span>
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn text-danger"></i>
+    </div> 
+    <nav class="header-nav ms-auto">
+      <ul class="d-flex align-items-center">
+        {% if user.is_superuser %}
+          <li class="nav-item">
+            <a class="nav-link nav-icon" href={% url "monthlyreport" %} >
+              <i class="bi bi-calendar-heart-fill text-danger" title='Monthly Report'></i>
+            </a>
+          </li>
+          {% endif %}
+
+          <li class="nav-item">
+            <a class="nav-link nav-icon" href={% url "inventory_masters" %} >
+              <i class="bi bi-opencollective text-danger" title='SubCategory Report'></i>
+            </a>
+          </li>
+          <a class="nav-link nav-icon" href={% url "create_sale" %} >
+            <i class="bi bi-plus-circle-fill text-danger" title='Create New Sale'></i>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link nav-icon" href={% url "listsale" %} >
+            <i class="bi bi-view-list text-danger" title='List Sales'></i>
+          </a>
+        </li>
+          <li class="nav-item dropdown pe-3">
+          <a class="nav-link nav-profile d-flex align-items-center pe-0 " href="#" data-bs-toggle="dropdown">
+            <span class="d-none d-md-block dropdown-toggle ps-2 text-danger">WELCOME</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+            <li class="dropdown-header">
+              <h6>{{ user.username }}</h6>
+              {% if user.is_superuser %}
+              <span>ADMIN</span>
+              {% else %}
+              <span>STAFF</span>
+              {% endif %}
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              {% comment %} <a class="dropdown-item d-flex align-items-center" href="#">
+                <i class="bi bi-box-arrow-right"></i>
+              </a> {% endcomment %}
+              <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class='dropdown-item d-flex align-items-center'><i class="bi bi-box-arrow-right"></i>Log Out</button>
+              </form>
+            </li>
+
+          </ul>
+          </li>
+      </ul>
+    </nav>
+  </header>
+  <aside id="sidebar" class="sidebar d-print-none">
+    <ul class="sidebar-nav" id="sidebar-nav">
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="{% url "dashboard" %}">
+          <i class="bi bi-grid text-danger"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      {% if user.is_superuser %}
+      <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#topic0" data-bs-toggle="collapse" href="#">
+          <i class="bi bi-person-rolodex text-danger"></i><span>Manage Master</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="topic0" class="nav-content collapse" data-bs-parent="#sidebar-nav">
+          <li>
+            <a href={% url "listproductcategory" %}>
+              <i class="bi bi-circle text-danger"></i><span>Product Categories</span>
+            </a>
+          </li>
+          <li>
+            <a href={% url "listsubcategory" %}>
+              <i class="bi bi-circle text-danger"></i><span>Sub Categories</span>
+            </a>
+          </li>
+          <li>
+            <a href={% url "listbrand" %}>
+              <i class="bi bi-circle text-danger"></i><span>Brands</span>
+            </a>
+          </li>
+      </ul>
+      </li>
+      {% endif %}
+      <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#topic4" data-bs-toggle="collapse" href="#">
+          <i class="bi bi-bag-heart-fill text-danger"></i><span>Manage Products</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="topic4" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+          <li>
+            <a href={% url "addproduct" %}>
+              <i class="bi bi-circle text-danger"></i><span>Add</span>
+            </a>
+          </li>
+          <li>
+            <a href={% url "listproduct" %}>
+              <i class="bi bi-circle text-danger"></i><span>View</span>
+            </a>
+          </li>
+      </ul>
+      </li>
+      
+      <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#topic7" data-bs-toggle="collapse" href="#">
+          <i class="bi bi-receipt text-danger"></i><span>Manage Purchase</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="topic7" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+          <li>
+            <a href={% url "create_purchase" %}>
+              <i class="bi bi-circle text-danger"></i><span>Add Purchase</span>
+            </a>
+          </li>
+          <li>
+            <a href={% url "listpurchase" %}>
+              <i class="bi bi-circle text-danger"></i><span> View Purchase</span>
+            </a>
+          </li>
+      </ul>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#topic2" data-bs-toggle="collapse" href="#">
+          <i class="bi bi-receipt-cutoff text-danger"></i><span>Manage Sales</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="topic2" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+          <li>
+            <a href="{% url "create_sale" %}">
+              <i class="bi bi-circle text-danger"></i><span>Add Sales</span>
+            </a>
+          </li>
+          <li>
+            <a href={% url "listsale" %}>
+              <i class="bi bi-circle text-danger"></i><span> View Sales</span>
+            </a>
+          </li>
+      </ul>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#topic5" data-bs-toggle="collapse" href="#">
+          <i class="bi bi-browser-edge text-danger"></i><span>Manage Web Content</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="topic5" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+          <li>
+            <a href={% url "listarticle" %}>
+              <i class="bi bi-circle text-danger"></i><span>Articles</span>
+            </a>
+          </li>
+          <li>
+            <a href={% url "listgalleryimage" %}>
+              <i class="bi bi-circle text-danger"></i><span>Gallery Images</span>
+            </a>
+          </li>
+          <li>
+            <a href={% url "listfaq" %}>
+              <i class="bi bi-circle text-danger"></i><span>FAQ</span>
+            </a>
+          </li>
+      </ul>
+    </li>
+      <li class="nav-heading text-dark">Reports</li>
+      <li class="nav-item">
+        <li class="nav-item">
+          <a class="nav-link collapsed" href={% url "inventory" %}>
+            <i class="bi bi-list-columns-reverse text-danger"></i>
+            <span>Inventory</span>
+          </a>
+        </li>
+        <a class="nav-link collapsed" href={% url "contacts" %}>
+          <i class="bi bi-patch-question-fill text-danger"></i>
+          <span>Enquiries</span>
+        </a>
+      </li>
+      {% if user.is_superuser %}
+      <li class="nav-item">
+        <a class="nav-link collapsed" href={% url "users" %}>
+          <i class="bi bi-person-bounding-box text-danger"></i>
+          <span>Staff</span>
+        </a>
+      </li>
+      {% endif %}
+      <li class="nav-item">
+        <a class="nav-link collapsed" href={% url "listexpense" %}>
+          <i class="bi bi-currency-rupee text-danger"></i>
+          <span>Expenses</span>
+        </a>
+    </ul>
+  </aside>
+
+  
+

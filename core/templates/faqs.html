@@ -1,0 +1,41 @@
+{% extends 'panelbase.html' %}
+{% block content %}
+{% load static %}
+{% include "note.html" %}
+<div class="pagetitle">
+    <h1>FAQS</h1>
+    <nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href={% url "home" %}>Home</a></li>
+        <li class="breadcrumb-item active">FAQS</li>
+    </ol>
+    </nav>
+</div>  
+<div class="container py-2">
+    <div class="row justify-content-center">
+    <div class="col-11">
+    <div class='text-end mb-2'>
+        <a href={% url 'addfaq' %} class='btn lbg text-dark'> Add new question </a>
+    </div>
+    <table class="table table-striped table-bordered table-hover" id="myTable">
+        <thead>
+            <tr><th class="w-75"> Question/Answer </th><th> Date</th><th> Action </th></tr>
+        </thead>
+        {% for faq in object_list %}
+        <tr><td>{{faq.question}}<p>{{faq.answer | safe | striptags}}</p></td>
+        <td>{{faq.postdate}}</td>
+        <td>
+        <a href={% url 'updatefaq' faq.id %} title='Edit'>
+        <i class='bi bi-pencil-square text-success'></i></a>
+        <a href={% url 'deletefaq' faq.id %} title='Del'>
+        <i class='bi bi-trash text-danger'></i></a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+    </div>
+</div>
+</div>
+
+{% endblock %}

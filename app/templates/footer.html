@@ -1,0 +1,49 @@
+{% load static %}
+<footer style='background-color:rgb(255, 223, 82);'>
+    <div class="container py-5 ">
+        <div class="row">
+            <div class="col-3">
+                <img src="../static/sg4.png" alt="Error" width="100%">
+                <p class="text-center">
+                    <a href="https://www.instagram.com/sachdevagallery24/"><i class="bi bi-instagram text-dark"></i></a>&nbsp;&nbsp;
+                    <a href="#"><i class="bi bi-facebook text-dark"></i></a>&nbsp;&nbsp;
+                    <a href="#"><i class="bi bi-whatsapp text-dark"></i></a></p>
+            </div>
+            <div class="col-3">
+                <h4>Quick Links</h4>     <hr class="border-warning border-2 w-25 me-auto mt-3">
+                <ul>
+                <li><a href="{% url "home" %}">Home</a></li>
+                <li><a href="{% url "about" %}">About Us</a></li>
+                <li><a href="{% url "contact" %}">Contact Us</a></li>
+                <li><a href="{% url "gallery" %}">Gallery</a></li>
+                
+                </ul>
+            </div>
+            <div class="col-3">
+                <h4>Products</h4>    <hr class="border-warning border-2 w-25 me-auto mt-3">
+                <ul>
+                <li><a href="{% url "about" %}">About us</a></li>
+                <li><a href="{% url "gallery" %}">Product Gallery</a></li>
+                <li><a href="{% url "login" %}">Login</a></li>
+                </ul>
+            </div>
+            <div class="col-3"> 
+                <h4>Contact Us</h4>  <hr class="border-warning border-2 w-25 me-auto mt-3">
+                <p><i class="bi bi-geo-fill text-dark"></i>
+            Street No. 3, Batala Rd, Main Bazaar,
+            Vijay Nagar, Amritsar.</p>
+            <p><i class="bi bi-envelope-fill me-1"></i>samridhisachdeva66@gmail.com</p>
+            <p><i class="bi bi-telephone-fill"></i>+91 99151-07960</p><br>
+                <p> </p>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="{% static 'js/bootstrap.bundle.min.js' %}">
+</script>
+<script>
+    AOS.init();
+</script>
